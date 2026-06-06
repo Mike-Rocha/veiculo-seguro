@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon">
+    <title>Gerenciar Usuários - Veículo Seguro</title>
+    
+
+    <link rel="stylesheet" href="../css/gerenciar_usuarios.css">
+</head>
+<body>
+    <header>
+        <h1>👥 Gerenciar Usuários</h1>
+        <p>Cadastrar e remover usuários do sistema</p>
+    </header>
+
+    <main>
+        <h2>Cadastrar Novo Usuário</h2>
+        <div class="form-section">
+            <input type="text" id="nome" placeholder="Nome">
+            <input type="text" id="usuario" placeholder="Usuário">
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="senha" placeholder="Senha">
+            <select id="tipo">
+                <option value="Operador">Operador</option>
+                <option value="Administrador">Administrador</option>
+            </select>
+            <button onclick="adicionarUsuario()">Cadastrar</button>
+        </div>
+
+        <h2>Usuários Cadastrados</h2>
+        <table id="tabelaUsuarios">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Usuário</th>
+                    <th>Email</th>
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <button class="back-btn" onclick="voltar()">⬅ Voltar ao Painel</button>
+    </main>
+
+    
+
+
+
+
+    <script src="../js/gerenciar_usuarios.js"></script>
+</body>
+</html>
+

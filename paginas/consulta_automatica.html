@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon">
+  <title>Consulta Automática - Veículo Seguro</title>
+  
+
+    <link rel="stylesheet" href="../css/consulta_automatica.css">
+</head>
+<body>
+  <header>
+    <h1>📸 Consulta Automática</h1>
+    <p>Leitura de placas por câmera</p>
+  </header>
+
+  <main>
+    <div class="camera-box" id="cameraArea">
+      Aguardando ativação da câmera...
+    </div>
+
+    <div class="controls">
+      <button onclick="iniciar()">Iniciar Consulta</button>
+      <button onclick="parar()">Parar</button>
+      <button onclick="voltar()">⬅ Voltar ao Painel</button>
+    </div>
+
+    <div class="log-section">
+      <h3>📋 Placas Consultadas</h3>
+      <table id="tabelaPlacas">
+        <thead>
+          <tr>
+            <th>Placa</th>
+            <th>Horário</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  
+
+
+
+
+    <script src="../js/consulta_automatica.js"></script>
+</body>
+</html>

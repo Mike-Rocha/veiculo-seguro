@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon">
+  <title>Consulta Manual - Veículo Seguro</title>
+  
+
+    <link rel="stylesheet" href="../css/consulta_manual.css">
+</head>
+<body>
+  <header>
+    <h1>🔎 Consulta Manual</h1>
+    <p>Digite a placa para verificar restrições</p>
+  </header>
+
+  <main>
+    <h2>Pesquisar Placa</h2>
+    <div class="input-group">
+      <input type="text" id="placa" maxlength="7" placeholder="Ex: ABC1234">
+      <button onclick="consultar()">Consultar</button>
+    </div>
+
+    <div class="resultado" id="resultado"></div>
+
+    <button class="back-btn" onclick="voltar()">⬅ Voltar ao Painel</button>
+  </main>
+
+  
+
+
+
+
+    <script src="../js/consulta_manual.js"></script>
+</body>
+</html>

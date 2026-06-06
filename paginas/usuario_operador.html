@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon">
+  <title>Painel do Operador - Veículo Seguro</title>
+  
+
+    <link rel="stylesheet" href="../css/usuario_operador.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🚘</div>
+    <h1>Painel do Operador</h1>
+    <p>Consultas rápidas e automáticas de placas</p>
+  </div>
+
+  <div class="main">
+    <div class="card" onclick="abrirConsultaAutomatica()">
+      <div class="icon">📸</div>
+      <h2>Consulta Automática</h2>
+      <p>Verificação de placas via câmera em tempo real.</p>
+    </div>
+
+    <div class="card" onclick="abrirConsultaManual()">
+      <div class="icon">🔎</div>
+      <h2>Consulta Manual</h2>
+      <p>Digite uma placa para consultar manualmente.</p>
+    </div>
+  </div>
+
+  <button class="logout" onclick="sair()">Sair</button>
+
+  
+
+
+
+
+    <script src="../js/usuario_operador.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon">
+    <title>Painel do Administrador - Veículo Seguro</title>
+    
+
+    <link rel="stylesheet" href="../css/painel_administrador.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">🚘</div>
+        <h1>Painel do Administrador</h1>
+        <p>Gerencie e monitore o sistema Veículo Seguro</p>
+    </div>
+
+    <div class="main">
+        <div class="card" onclick="abrirConsultaAutomatica()">
+            <div class="icon">📸</div>
+            <h2>Consulta Automática</h2>
+            <p>Verificação de placas via câmera em tempo real.</p>
+        </div>
+
+        <div class="card" onclick="abrirConsultaManual()">
+            <div class="icon">⌨️</div>
+            <h2>Consulta Manual</h2>
+            <p>Digite uma placa para consultar manualmente.</p>
+        </div>
+
+        <div class="card" onclick="abrirGerenciarUsuarios()">
+            <div class="icon">👥</div>
+            <h2>Gerenciar Usuários</h2>
+            <p>Cadastrar, editar ou remover usuários do sistema.</p>
+        </div>
+
+        <div class="card" onclick="abrirRelatorio()">
+            <div class="icon">📊</div>
+            <h2>Gerar Relatórios</h2>
+            <p>Visualize relatórios detalhados das consultas e acessos.</p>
+        </div>
+    </div>
+
+    <button class="logout" onclick="sair()">Sair</button>
+
+    
+
+
+
+
+    <script src="../js/painel_administrador.js"></script>
+</body>
+</html>

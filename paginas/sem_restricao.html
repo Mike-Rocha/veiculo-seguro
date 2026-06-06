@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon">
+    <title>Veículo Seguro - Sem Restrições</title>
+    
+
+    <link rel="stylesheet" href="../css/sem_restricao.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Veículo Seguro</h1>
+            <p>Sistema de Consulta de Restrições Veiculares</p>
+        </div>
+
+        <div class="status-banner">
+            ✅ VEÍCULO SEM RESTRIÇÕES
+        </div>
+
+        <div class="content">
+            <div class="success-message">
+                <strong>✅ LIBERADO:</strong> Este veículo não possui restrições por roubo/furto. Situação regular no sistema.
+            </div>
+
+            <div class="info-section">
+                <h3><span class="icon">🚙</span> Dados do Veículo</h3>
+                <div class="info-grid">
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">Placa:</span>
+                            <span class="info-value">ABC-1234</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Marca/Modelo:</span>
+                            <span class="info-value">TOYOTA COROLLA</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Cor:</span>
+                            <span class="info-value">PRATA</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">Chassi:</span>
+                            <span class="info-value">9BR53ZEC4J8123456</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Situação:</span>
+                            <span class="info-value">REGULAR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3><span class="icon">👤</span> Dados do Proprietário</h3>
+                <div class="info-grid">
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">Nome:</span>
+                            <span class="info-value">JOÃO DA SILVA SANTOS</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">CPF:</span>
+                            <span class="info-value">123.456.789-00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+    <button class="btn btn-secondary" onclick="imprimirRelatorio()">🖨️ Imprimir Relatório</button>
+    <button class="btn btn-secondary" onclick="voltarParaConsulta()">⬅ Voltar à consulta</button>
+</div>
+
+            <div class="timestamp">
+                Consulta realizada em: <span id="dataConsulta"></span>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+    <script src="../js/sem_restricao.js"></script>
+</body>
+</html>

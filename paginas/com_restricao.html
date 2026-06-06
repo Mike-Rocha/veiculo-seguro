@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon">
+    <title>Veículo Seguro - Com Restrições</title>
+    
+
+    <link rel="stylesheet" href="../css/com_restricao.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Veículo Seguro</h1>
+            <p>Sistema de Consulta de Restrições Veiculares</p>
+        </div>
+
+        <div class="status-banner">
+            🚨 VEÍCULO COM RESTRIÇÕES
+        </div>
+
+        <div class="content">
+            <div class="alert-box">
+                <strong>⚠️ ATENÇÃO - VEÍCULO RESTRITO:</strong> Este veículo possui restrições por roubo/furto registradas no sistema. Proceda com as medidas cabíveis conforme protocolo de segurança.
+            </div>
+
+            <div class="info-section">
+                <h3><span class="icon">🚙</span> Dados do Veículo</h3>
+                <div class="info-grid">
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">Placa:</span>
+                            <span class="info-value">XYZ-9876</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Marca/Modelo:</span>
+                            <span class="info-value">HONDA CIVIC</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Cor:</span>
+                            <span class="info-value">PRETO</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">Chassi:</span>
+                            <span class="info-value">9BWHE21JX24060831</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Situação:</span>
+                            <span class="info-value" style="color: #e74c3c; font-weight: bold;">ROUBO/FURTO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3><span class="icon">👤</span> Dados do Proprietário</h3>
+                <div class="info-grid">
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">Nome:</span>
+                            <span class="info-value">MARIA OLIVEIRA COSTA</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="info-item">
+                            <span class="info-label">CPF:</span>
+                            <span class="info-value">987.654.321-00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+    <button class="btn btn-secondary" onclick="imprimirRelatorio()">🖨️ Imprimir Relatório</button>
+    <button class="btn btn-secondary" onclick="voltarParaConsulta()">⬅ Voltar à consulta</button>
+</div>
+
+            <div class="timestamp">
+                Consulta realizada em: <span id="dataConsulta"></span>
+            </div>
+        </div>
+    </div>
+
+    
+
+
+    <script src="../js/com_restricao.js"></script>
+</body>
+</html>

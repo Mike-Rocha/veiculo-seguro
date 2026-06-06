@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="shortcut icon" href="../img/android-chrome-logo.png" type="image/x-icon"/>
+    <title>Relatórios - Veículo Seguro</title>
+
+    
+
+    <link rel="stylesheet" href="../css/relatorios.css">
+</head>
+<body>
+
+<header>
+    <h1>📊 Relatórios</h1>
+    <p>Consultas e ações no sistema</p>
+</header>
+
+<main>
+
+    <h2>Filtrar Relatórios</h2>
+
+    <!-- FILTROS RÁPIDOS -->
+    <div class="quick-filters">
+        <button class="btn-blue" onclick="setPeriodo(0)">Hoje</button>
+        <button class="btn-blue" onclick="setPeriodo(7)">Últimos 7 dias</button>
+        <button class="btn-blue" onclick="setPeriodo(30)">Últimos 30 dias</button>
+    </div>
+
+    <div class="filters">
+
+        <!-- ✅ Campo com busca + "Todos os usuários" -->
+        <input list="usuariosLista" id="usuario" placeholder="Buscar usuário...">
+        <datalist id="usuariosLista">
+            <option value="">Todos os usuários</option>
+            <option value="Mike">
+            <option value="Roberto">
+            <option value="Leonardo">
+            <option value="Ademir">
+            <option value="Renato">
+            <option value="Daniel">
+            <option value="Ameliara">
+            <option value="Domingos">
+            <option value="Paulo">
+        </datalist>
+
+       
+        <input type="date" id="inicio">
+        <input type="date" id="fim">
+
+        <button class="btn-success" onclick="gerarRelatorio()">Gerar</button>
+        <button class="btn-gray" onclick="limparFiltros()">Limpar</button>
+        <button class="btn-blue" onclick="exportCSV()">Exportar CSV</button>
+
+    </div>
+
+    
+    <p id="loading">⏳ Gerando relatório...</p>
+    <p id="noData">⚠ Nenhum registro encontrado</p>
+    <p id="totalRegistros"></p>
+
+    <div class="table-container">
+        <table id="tabelaRelatorio">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Usuário</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <button class="btn-gray" onclick="voltar()">⬅ Voltar ao painel</button>
+</main>
+
+
+
+
+
+
+
+    <script src="../js/relatorios.js"></script>
+</body>
+</html>
