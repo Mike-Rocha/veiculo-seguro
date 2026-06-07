@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operadores Anônimos</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        choque: {
+                            yellow: '#FACC15',
+                            dark: '#09090b',
+                            zinc: '#18181b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-choque-dark text-zinc-100 min-h-screen selection:bg-choque-yellow selection:text-black">
+
+    <div id="toast" class="toast-hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-choque-yellow text-black px-6 py-3 rounded-full font-bold shadow-2xl transition-all duration-300 pointer-events-none">
+        Item adicionado ao carrinho! ⚡
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-white/5 glass">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-choque-yellow rounded-xl flex items-center justify-center rotate-3 shadow-lg">
+                    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight leading-none">OPERADORES <span class="text-choque-yellow">ANÔNIMOS</span></h1>
+                    <p class="text-[10px] uppercase tracking-widest text-zinc-500 font-bold">Deus - Família - Honra</p>
+                </div>
+            </div>
+
+            <button id="openCartBtn" class="group relative p-3 bg-zinc-800 rounded-full hover:bg-choque-yellow transition-all duration-300">
+                <svg class="w-6 h-6 group-hover:text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <span id="cartCount" class="absolute -top-1 -right-1 bg-white text-black text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-choque-dark">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        <section class="mb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl md:text-5xl font-black mb-4 uppercase italic">Força e <span class="text-choque-yellow">Honra</span></h2>
+                    <p class="text-zinc-400 text-lg">Operando no anonimato, vivendo com lealdade.</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-3">
+                    <input id="searchInput" type="text" placeholder="Buscar..." class="bg-zinc-900 border border-white/10 rounded-2xl px-5 py-4 focus:ring-2 focus:ring-choque-yellow outline-none transition">
+                    <select id="sortSelect" class="bg-zinc-900 border border-white/10 rounded-2xl px-5 py-4 outline-none">
+                        <option value="relevance">Destaques</option>
+                        <option value="price-asc">Menor Preço</option>
+                        <option value="price-desc">Maior Preço</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </main>
+
+    <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" data-close="drawer"></div>
+        <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-choque-dark border-l border-white/10 flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-white/10 flex items-center justify-between">
+                <h3 class="text-xl font-bold uppercase italic">Seu Carrinho</h3>
+                <button id="closeCartBtn" class="p-2 hover:bg-zinc-800 rounded-lg transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar"></div>
+            <div class="p-6 border-t border-white/10 bg-zinc-900/50">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="text-zinc-400">Total do pedido</span>
+                    <span id="cartTotal" class="text-2xl font-black text-choque-yellow">R$ 0,00</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="clearCartBtn" class="py-4 rounded-2xl font-bold border border-white/10 hover:bg-red-500/10 hover:text-red-500 transition">Limpar</button>
+                    <button id="checkoutBtn" class="py-4 rounded-2xl font-bold bg-choque-yellow text-black hover:scale-105 transition active:scale-95 shadow-lg">Finalizar</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <div id="modalOverlay" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" data-close="modal"></div>
+        <div id="modalContent" class="relative w-full max-w-3xl bg-choque-zinc rounded-3xl overflow-hidden border border-white/10"></div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+<footer>Mike Rocha</footer>
+</html>
